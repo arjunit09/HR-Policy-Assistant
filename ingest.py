@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import re
 import chromadb
@@ -178,9 +179,42 @@ def store_in_chromadb(embedded_chunks, db_path="chroma_db", collection_name="hr_
     return collection
 
 
+def ensure_indexed(documents_dir="documents", db_path=None, collection_name="hr_policies"):
+    """Index PDFs into ChromaDB once if the collection is currently empty."""
+    target_db = db_path or os.getenv("CHROMA_DB_DIR", "chroma_db")
+    try:
+        client = chromadb.PersistentClient(path=target_db)
+        collection = client.get_or_create_collection(name=collection_name)
+        existing_count = collection.count()
+        if existing_count > 0:
+            print(
+                f"ChromaDB collection '{collection_name}' already has {existing_count} "
+                "indexed chunk(s). Skipping ingestion."
+            )
+            return existing_count
+
+        print(f"ChromaDB collection '{collection_name}' is empty. Starting one-time PDF ingestion...")
+        records = extract_all_pdfs(documents_dir=documents_dir)
+        if not records:
+            print("Warning: No PDF pages extracted. Skipping embedding and storage.")
+            return 0
+
+        chunks = chunk_documents(records)
+        if not chunks:
+            print("Warning: No text chunks generated.")
+            return 0
+
+        embedded_chunks = generate_embeddings(chunks)
+        store_in_chromadb(embedded_chunks, db_path=target_db, collection_name=collection_name)
+        print(
+            f"Ingestion complete: {len(records)} page(s), {len(chunks)} chunk(s) "
+            f"indexed into '{target_db}'."
+        )
+        return len(chunks)
+    except Exception as exc:
+        print(f"Error during automatic ingestion: {exc}")
+        return 0
+
+
 if __name__ == "__main__":
-    records = extract_all_pdfs()
-    print(f"\nTotal extracted pages: {len(records)}")
-    chunks = chunk_documents(records)
-    embedded_chunks = generate_embeddings(chunks)
-    store_in_chromadb(embedded_chunks)
+    ensure_indexed()

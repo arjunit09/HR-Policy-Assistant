@@ -1,7 +1,8 @@
+import os
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-DB_PATH = "chroma_db"
+DB_PATH = os.getenv("CHROMA_DB_DIR", "chroma_db")
 COLLECTION_NAME = "hr_policies"
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 

@@ -8,16 +8,18 @@ from flask import Flask, Response, jsonify, render_template, request, session, s
 from pypdf import PdfReader
 from feedback_db import get_feedback_for_conversation, init_feedback_db, save_feedback
 from generate import generate_answer_with_sources, stream_answer_with_sources
+from ingest import ensure_indexed
 
 load_dotenv()
 init_feedback_db()
+ensure_indexed()
 
 app = Flask(__name__)
 # Use a secret key from .env for signing session cookies, with a dev fallback
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-secret-key-change-in-production")
 
 DOCUMENTS_DIR = Path("documents")
-CHROMA_DB_DIR = "chroma_db"
+CHROMA_DB_DIR = os.getenv("CHROMA_DB_DIR", "chroma_db")
 COLLECTION_NAME = "hr_policies"
 
 
