@@ -5,7 +5,15 @@ DB_PATH = "chroma_db"
 COLLECTION_NAME = "hr_policies"
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
-_model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+_model = None
+
+
+def get_embedding_model():
+    """Lazily load and cache the SentenceTransformer model once."""
+    global _model
+    if _model is None:
+        _model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+    return _model
 
 
 def retrieve_relevant_chunks(question, top_k=5, source_filter=None):
@@ -26,7 +34,8 @@ def retrieve_relevant_chunks(question, top_k=5, source_filter=None):
         print("Warning: The ChromaDB collection 'hr_policies' is empty. Run ingest.py first.")
         return []
 
-    query_embedding = _model.encode(question.strip()).tolist()
+    model = get_embedding_model()
+    query_embedding = model.encode(question.strip()).tolist()
     n_results = min(top_k, total_records)
 
     query_kwargs = {
