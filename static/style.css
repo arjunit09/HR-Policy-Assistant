@@ -798,3 +798,20 @@ body {
         gap: 6px;
     }
 }
+.github-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: #ffffff;
+    background: #22324A;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.github-link:hover {
+    background: #3B82F6;
+    transform: translateY(-2px);
+}
