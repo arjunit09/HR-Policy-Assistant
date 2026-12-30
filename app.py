@@ -1,12 +1,13 @@
+import json
 import os
 import uuid
 from pathlib import Path
 import chromadb
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, Response, jsonify, render_template, request, session, stream_with_context
 from pypdf import PdfReader
 from feedback_db import get_feedback_for_conversation, init_feedback_db, save_feedback
-from generate import generate_answer_with_sources
+from generate import generate_answer_with_sources, stream_answer_with_sources
 
 load_dotenv()
 init_feedback_db()
@@ -124,6 +125,37 @@ def ask():
         })
     except Exception:
         return jsonify({"error": "Something went wrong while generating the answer. Please try again."}), 500
+
+
+@app.route("/ask_stream", methods=["POST"])
+def ask_stream():
+    """Stream RAG-generated answer chunks as NDJSON using stream_with_context."""
+    data = request.get_json(silent=True) or {}
+    question = (data.get("question") or "").strip()
+
+    if not question:
+        return jsonify({"error": "Please enter a valid HR policy question."}), 400
+
+    conv_id = get_conversation_id()
+    history = list(session.get("chat_history", []))
+
+    def generate_stream():
+        for event in stream_answer_with_sources(question, chat_history=history):
+            if event["type"] == "done":
+                history.append({"role": "user", "text": question})
+                assistant_index = len(history)
+                history.append({
+                    "role": "assistant",
+                    "text": event["answer"],
+                    "sources": event["sources"],
+                })
+                session["chat_history"] = history
+                session["conversation_id"] = conv_id
+                session.modified = True
+                event["message_index"] = assistant_index
+            yield json.dumps(event) + "\n"
+
+    return Response(stream_with_context(generate_stream()), mimetype="application/x-ndjson")
 
 
 @app.route("/feedback", methods=["POST"])

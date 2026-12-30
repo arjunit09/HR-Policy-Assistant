@@ -160,8 +160,17 @@ function appendError(text) {
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+let activeController = null;
+
 chatForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    // Allow stopping an active stream
+    if (activeController) {
+        activeController.abort();
+        return;
+    }
+
     const question = questionInput.value.trim();
     if (!question) {
         appendError("Please enter a valid HR policy question.");
@@ -171,27 +180,116 @@ chatForm.addEventListener("submit", async (event) => {
     appendUserMessage(question);
     questionInput.value = "";
     loadingIndicator.classList.remove("hidden");
-    sendButton.disabled = true;
     questionInput.disabled = true;
+    sendButton.textContent = "■";
+    sendButton.title = "Stop generating";
+
+    activeController = new AbortController();
+
+    // Create empty assistant bubble to stream into
+    const row = document.createElement("div");
+    row.className = "msg-row bot-row hidden";
+    row.innerHTML = `
+        <div class="avatar-circle bot-avatar">🤖</div>
+        <div class="bot-content-wrap">
+            <div class="bot-card">
+                <div class="bot-text"></div>
+            </div>
+        </div>
+    `;
+    const botTextEl = row.querySelector(".bot-text");
+    const botWrap = row.querySelector(".bot-content-wrap");
+    const botCard = row.querySelector(".bot-card");
+    chatMessages.appendChild(row);
+
+    let fullAnswer = "";
 
     try {
-        const res = await fetch("/ask", {
+        const res = await fetch("/ask_stream", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ question }),
+            signal: activeController.signal,
         });
-        const data = await res.json();
+
         if (!res.ok) {
-            appendError(data.error || "Unable to get an answer.");
-        } else {
-            appendBotMessage(question, data.answer, data.sources || [], data.message_index);
+            const errData = await res.json();
+            row.remove();
+            appendError(errData.error || "Unable to get an answer.");
+            return;
         }
-    } catch {
-        appendError("Network error: Could not reach the server.");
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop();
+
+            for (const line of lines) {
+                if (!line.trim()) continue;
+                const evt = JSON.parse(line);
+                if (evt.type === "chunk") {
+                    loadingIndicator.classList.add("hidden");
+                    row.classList.remove("hidden");
+                    fullAnswer += evt.text;
+                    botTextEl.textContent = fullAnswer;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                } else if (evt.type === "error") {
+                    row.remove();
+                    appendError(evt.text);
+                } else if (evt.type === "done") {
+                    const sources = evt.sources || [];
+                    if (sources.length > 0) {
+                        const sourcesDiv = document.createElement("div");
+                        sourcesDiv.className = "sources-list hidden";
+                        sourcesDiv.innerHTML = sources.map((s) => `
+                            <details class="source-dropdown">
+                                <summary>📄 Source: ${escapeHtml(s.source)} &bull; Page ${escapeHtml(String(s.page))}</summary>
+                                <div class="source-chunk-text">${escapeHtml(s.text)}</div>
+                            </details>`).join("");
+                        botCard.appendChild(sourcesDiv);
+                    }
+
+                    const viewBtnHtml = sources.length > 0
+                        ? `<button type="button" class="action-btn view-sources-btn">View Sources ▾</button>`
+                        : "";
+
+                    const bar = document.createElement("div");
+                    bar.className = "action-bar feedback-bar";
+                    bar.dataset.index = evt.message_index;
+                    bar.innerHTML = `
+                        <button type="button" class="action-btn fb-btn" data-rating="up">👍 Helpful</button>
+                        <button type="button" class="action-btn fb-btn" data-rating="down">👎 Not Helpful</button>
+                        <button type="button" class="action-btn copy-btn">📋 Copy</button>
+                        ${viewBtnHtml}
+                        <span class="fb-status"></span>
+                        <span class="fb-data" hidden></span>
+                    `;
+                    bar.querySelector(".copy-btn").dataset.copy = evt.answer || fullAnswer;
+                    const dataEl = bar.querySelector(".fb-data");
+                    dataEl.dataset.question = question;
+                    dataEl.dataset.answer = evt.answer || fullAnswer;
+                    botWrap.appendChild(bar);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+            }
+        }
+    } catch (err) {
+        if (err.name !== "AbortError") {
+            row.remove();
+            appendError("Network error: Could not reach the server.");
+        }
     } finally {
+        activeController = null;
         loadingIndicator.classList.add("hidden");
-        sendButton.disabled = false;
         questionInput.disabled = false;
+        sendButton.innerHTML = "&#10148;";
+        sendButton.title = "Send";
         questionInput.focus();
     }
 });
