@@ -1,0 +1,210 @@
+{
+  "summary": {
+    "total_questions": 22,
+    "correct_refusals": 3,
+    "incorrect_refusals": 0,
+    "answered_questions": 19,
+    "failed_tests": 0,
+    "pass_percentage": 100.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "question": "How many days of paid annual leave do eligible full-time employees receive per year?",
+      "expected_behavior": "answer",
+      "expected_source": "01_Leave_Policy.pdf",
+      "expected_answer": "Eligible full-time employees receive 18 working days of paid annual leave per completed calendar year.",
+      "generated_answer": "Eligible full-time employees receive 18 working days of paid annual leave per completed calendar year [Source: 01_Leave_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 2,
+      "question": "What is the maximum balance of unused annual leave that can be carried forward?",
+      "expected_behavior": "answer",
+      "expected_source": "01_Leave_Policy.pdf",
+      "expected_answer": "Unused annual leave may be carried forward up to a maximum balance of 30 days.",
+      "generated_answer": "Unused annual leave may be carried forward up to a maximum balance of 30 days [Source: 01_Leave_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 3,
+      "question": "How many days of sick leave and casual leave do employees receive per calendar year?",
+      "expected_behavior": "answer",
+      "expected_source": "01_Leave_Policy.pdf",
+      "expected_answer": "Employees receive 8 working days of paid sick leave and 6 working days of casual leave per calendar year.",
+      "generated_answer": "Employees receive 8 working days of paid sick leave per calendar year [Source: 01_Leave_Policy.pdf, Page: 1] and 6 working days of casual leave per calendar year [Source: 01_Leave_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 4,
+      "question": "When is a medical certificate required for sick leave?",
+      "expected_behavior": "answer",
+      "expected_source": "01_Leave_Policy.pdf",
+      "expected_answer": "If an illness lasts more than 2 consecutive working days, the manager or HR may request a medical certificate.",
+      "generated_answer": "A medical certificate may be requested by the manager or HR if an illness lasts more than 2 consecutive working days [Source: 01_Leave_Policy.pdf, Page: 1]. Additionally, HR may request a medical certificate at other times regarding sick leave [Source: 01_Leave_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 5,
+      "question": "What are the standard working hours at TechNova Solutions?",
+      "expected_behavior": "answer",
+      "expected_source": "02_Attendance_Policy.pdf",
+      "expected_answer": "The standard schedule is 9:30 a.m. to 6:30 p.m., Monday through Friday, including a one-hour meal break.",
+      "generated_answer": "The standard schedule is 9:30 a.m. to 6:30 p.m., Monday through Friday, including a one-hour meal break [Source: 02_Attendance_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 6,
+      "question": "Within how many working days should an employee submit a request to correct an attendance record?",
+      "expected_behavior": "answer",
+      "expected_source": "02_Attendance_Policy.pdf",
+      "expected_answer": "Requests to correct an attendance record should be submitted to HR within 5 working days, with a brief explanation.",
+      "generated_answer": "An employee should submit a request to correct an attendance record to HR within 5 working days [Source: 02_Attendance_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 7,
+      "question": "Who is eligible to request work-from-home days, and how many days per week can they request?",
+      "expected_behavior": "answer",
+      "expected_source": "03_Work_From_Home_Policy.pdf",
+      "expected_answer": "Employees who have completed their first 30 calendar days may request up to 2 work-from-home days per week, subject to role requirements, performance, security needs, and team coverage.",
+      "generated_answer": "Employees who have completed their first 30 calendar days are eligible to request up to 2 work-from-home days per week [Source: 03_Work_From_Home_Policy.pdf, Page: 1]. Eligibility depends on role requirements, performance expectations, information-security needs, and team coverage [Source: 03_Work_From_Home_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 8,
+      "question": "How far in advance must remote-work days be requested?",
+      "expected_behavior": "answer",
+      "expected_source": "03_Work_From_Home_Policy.pdf",
+      "expected_answer": "Employees should request remote-work days through the HR portal at least 2 working days in advance.",
+      "generated_answer": "Employees should request remote-work days through the HR portal at least 2 working days in advance [Source: 03_Work_From_Home_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 9,
+      "question": "What is the standard probation period for new employees?",
+      "expected_behavior": "answer",
+      "expected_source": "04_Employee_Onboarding_Policy.pdf",
+      "expected_answer": "The standard probation period is 6 months unless the offer letter states otherwise.",
+      "generated_answer": "The standard probation period is 6 months unless the offer letter states otherwise [Source: 04_Employee_Onboarding_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 10,
+      "question": "When do managers hold onboarding check-ins for new hires?",
+      "expected_behavior": "answer",
+      "expected_source": "04_Employee_Onboarding_Policy.pdf",
+      "expected_answer": "Managers should hold check-ins around days 30, 60, and 90 to discuss progress, support needs, and goals.",
+      "generated_answer": "Managers should hold check-ins around days 30, 60, and 90 to discuss progress, support needs, and goals [Source: 04_Employee_Onboarding_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 11,
+      "question": "Within how many working days does HR normally acknowledge a resignation?",
+      "expected_behavior": "answer",
+      "expected_source": "05_Employee_Resignation_Policy.pdf",
+      "expected_answer": "HR normally acknowledges a resignation within 3 working days.",
+      "generated_answer": "HR normally acknowledges a resignation within 3 working days [Source: 05_Employee_Resignation_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 12,
+      "question": "What is the standard notice period for an employee-initiated resignation?",
+      "expected_behavior": "answer",
+      "expected_source": "06_Notice_Period_Policy.pdf",
+      "expected_answer": "The standard notice period is 30 calendar days, unless the employment agreement specifies another period.",
+      "generated_answer": "The standard notice period for an employee-initiated resignation is 30 calendar days, unless the signed employment agreement or employment agreement states otherwise [Source: 05_Employee_Resignation_Policy.pdf, Page: 1; Source: 06_Notice_Period_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 13,
+      "question": "What is the company's target payroll date each month?",
+      "expected_behavior": "answer",
+      "expected_source": "07_Salary_and_Payroll_Policy.pdf",
+      "expected_answer": "The company's target payroll date is the last working day of each month.",
+      "generated_answer": "The company’s target payroll date is the last working day of each month [Source: 07_Salary_and_Payroll_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 14,
+      "question": "When can eligible full-time employees enroll in the group health insurance plan?",
+      "expected_behavior": "answer",
+      "expected_source": "08_Employee_Benefits_Policy.pdf",
+      "expected_answer": "Eligible full-time employees may enroll in the company's group health insurance plan after completing 30 calendar days of employment.",
+      "generated_answer": "Eligible full-time employees may enroll in the company’s group health insurance plan after completing 30 calendar days of employment [Source: 08_Employee_Benefits_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 15,
+      "question": "How much learning support reimbursement can employees request per financial year?",
+      "expected_behavior": "answer",
+      "expected_source": "08_Employee_Benefits_Policy.pdf",
+      "expected_answer": "Employees may request reimbursement for approved job-related courses or certifications up to INR 10,000 per financial year, with prior written manager approval.",
+      "generated_answer": "Employees may request reimbursement for approved job-related courses or certifications up to INR 10,000 per financial year [Source: 08_Employee_Benefits_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 16,
+      "question": "What does the Code of Conduct say about gifts and business integrity?",
+      "expected_behavior": "answer",
+      "expected_source": "09_Code_of_Conduct.pdf",
+      "expected_answer": "Employees must not offer or accept gifts, payments, or favors that could improperly influence a business decision, and any questionable offer should be reported to the manager or HR.",
+      "generated_answer": "According to the Code of Conduct regarding gifts and business integrity, employees must not offer or accept gifts, payments, or favors that could improperly influence a business decision [Source: 09_Code_of_Conduct.pdf, Page: 1]. Additionally, any questionable offer should be reported to the manager or HR [Source: 09_Code_of_Conduct.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 17,
+      "question": "When does the standard performance appraisal cycle run, and when is the mid-year check-in?",
+      "expected_behavior": "answer",
+      "expected_source": "10_Performance_Appraisal_Policy.pdf",
+      "expected_answer": "The standard performance cycle runs from April 1 through March 31, with formal reviews conducted annually and a mid-year check-in around October.",
+      "generated_answer": "The standard performance cycle runs from April 1 through March 31, and the mid-year check-in is around October [Source: 10_Performance_Appraisal_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 18,
+      "question": "How many days of paid paternity leave does TechNova Solutions provide?",
+      "expected_behavior": "answer",
+      "expected_source": "11_Maternity_and_Paternity_Leave_Policy.pdf",
+      "expected_answer": "The company provides eligible full-time employees 5 working days of paid paternity leave following the birth or adoption of a child, normally used within 60 calendar days.",
+      "generated_answer": "TechNova Solutions provides eligible full-time employees 5 working days of paid paternity leave following the birth or adoption of a child [Source: 11_Maternity_and_Paternity_Leave_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 19,
+      "question": "Within how many days after a business trip must expense claims be submitted, and when are itemized receipts required?",
+      "expected_behavior": "answer",
+      "expected_source": "12_Travel_Reimbursement_Policy.pdf",
+      "expected_answer": "Expense claims should be submitted through the expense portal within 15 calendar days after the trip ends, and itemized receipts are required for individual expenses above INR 500.",
+      "generated_answer": "Expense claims should be submitted through the expense portal within 15 calendar days after the trip ends. Itemized receipts are required for individual expenses above INR 500, except where a receipt is not reasonably available and Finance accepts an explanation [Source: 12_Travel_Reimbursement_Policy.pdf, Page: 1].",
+      "status": "PASS (Requires Manual Verification)"
+    },
+    {
+      "id": 20,
+      "question": "Does TechNova Solutions provide a free daily lunch or meal stipend at the office?",
+      "expected_behavior": "refuse",
+      "expected_source": null,
+      "expected_answer": "I couldn't find this information in the available HR policy documents.",
+      "generated_answer": "I couldn't find this information in the available HR policy documents.",
+      "status": "PASS"
+    },
+    {
+      "id": 21,
+      "question": "What is the company's policy on employee stock options (ESOPs) and vesting schedules?",
+      "expected_behavior": "refuse",
+      "expected_source": null,
+      "expected_answer": "I couldn't find this information in the available HR policy documents.",
+      "generated_answer": "I couldn't find this information in the available HR policy documents.",
+      "status": "PASS"
+    },
+    {
+      "id": 22,
+      "question": "How much relocation allowance does TechNova Solutions offer for employees moving to a new city?",
+      "expected_behavior": "refuse",
+      "expected_source": null,
+      "expected_answer": "I couldn't find this information in the available HR policy documents.",
+      "generated_answer": "I couldn't find this information in the available HR policy documents.",
+      "status": "PASS"
+    }
+  ]
+}

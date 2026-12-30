@@ -1,0 +1,300 @@
+{
+  "summary": {
+    "answerable_questions": 19,
+    "expected_source_hits": 19,
+    "hit_rate_percent": 100.0,
+    "average_precision_at_5_source_proxy": 0.5684,
+    "unsupported_questions": 3,
+    "correct_refusals": 3,
+    "refusal_accuracy_percent": 100.0,
+    "note": "Source-document matching is used as a proxy for relevance, not human-verified chunk relevance. These metrics do not measure factual answer correctness."
+  },
+  "answerable_results": [
+    {
+      "id": 1,
+      "question": "How many days of paid annual leave do eligible full-time employees receive per year?",
+      "expected_source": "01_Leave_Policy.pdf",
+      "retrieved_sources": [
+        "01_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "08_Employee_Benefits_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.8
+    },
+    {
+      "id": 2,
+      "question": "What is the maximum balance of unused annual leave that can be carried forward?",
+      "expected_source": "01_Leave_Policy.pdf",
+      "retrieved_sources": [
+        "01_Leave_Policy.pdf",
+        "08_Employee_Benefits_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "05_Employee_Resignation_Policy.pdf",
+        "01_Leave_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.6
+    },
+    {
+      "id": 3,
+      "question": "How many days of sick leave and casual leave do employees receive per calendar year?",
+      "expected_source": "01_Leave_Policy.pdf",
+      "retrieved_sources": [
+        "01_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "07_Salary_and_Payroll_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.8
+    },
+    {
+      "id": 4,
+      "question": "When is a medical certificate required for sick leave?",
+      "expected_source": "01_Leave_Policy.pdf",
+      "retrieved_sources": [
+        "01_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "08_Employee_Benefits_Policy.pdf",
+        "11_Maternity_and_Paternity_Leave_Policy.pdf",
+        "05_Employee_Resignation_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.4
+    },
+    {
+      "id": 5,
+      "question": "What are the standard working hours at TechNova Solutions?",
+      "expected_source": "02_Attendance_Policy.pdf",
+      "retrieved_sources": [
+        "02_Attendance_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "03_Work_From_Home_Policy.pdf",
+        "07_Salary_and_Payroll_Policy.pdf",
+        "04_Employee_Onboarding_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.2
+    },
+    {
+      "id": 6,
+      "question": "Within how many working days should an employee submit a request to correct an attendance record?",
+      "expected_source": "02_Attendance_Policy.pdf",
+      "retrieved_sources": [
+        "02_Attendance_Policy.pdf",
+        "02_Attendance_Policy.pdf",
+        "03_Work_From_Home_Policy.pdf",
+        "02_Attendance_Policy.pdf",
+        "01_Leave_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.6
+    },
+    {
+      "id": 7,
+      "question": "Who is eligible to request work-from-home days, and how many days per week can they request?",
+      "expected_source": "03_Work_From_Home_Policy.pdf",
+      "retrieved_sources": [
+        "03_Work_From_Home_Policy.pdf",
+        "03_Work_From_Home_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "02_Attendance_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.4
+    },
+    {
+      "id": 8,
+      "question": "How far in advance must remote-work days be requested?",
+      "expected_source": "03_Work_From_Home_Policy.pdf",
+      "retrieved_sources": [
+        "03_Work_From_Home_Policy.pdf",
+        "03_Work_From_Home_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "02_Attendance_Policy.pdf",
+        "04_Employee_Onboarding_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.4
+    },
+    {
+      "id": 9,
+      "question": "What is the standard probation period for new employees?",
+      "expected_source": "04_Employee_Onboarding_Policy.pdf",
+      "retrieved_sources": [
+        "04_Employee_Onboarding_Policy.pdf",
+        "05_Employee_Resignation_Policy.pdf",
+        "10_Performance_Appraisal_Policy.pdf",
+        "02_Attendance_Policy.pdf",
+        "06_Notice_Period_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.2
+    },
+    {
+      "id": 10,
+      "question": "When do managers hold onboarding check-ins for new hires?",
+      "expected_source": "04_Employee_Onboarding_Policy.pdf",
+      "retrieved_sources": [
+        "04_Employee_Onboarding_Policy.pdf",
+        "04_Employee_Onboarding_Policy.pdf",
+        "04_Employee_Onboarding_Policy.pdf",
+        "04_Employee_Onboarding_Policy.pdf",
+        "04_Employee_Onboarding_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 1.0
+    },
+    {
+      "id": 11,
+      "question": "Within how many working days does HR normally acknowledge a resignation?",
+      "expected_source": "05_Employee_Resignation_Policy.pdf",
+      "retrieved_sources": [
+        "05_Employee_Resignation_Policy.pdf",
+        "06_Notice_Period_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "06_Notice_Period_Policy.pdf",
+        "11_Maternity_and_Paternity_Leave_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.2
+    },
+    {
+      "id": 12,
+      "question": "What is the standard notice period for an employee-initiated resignation?",
+      "expected_source": "06_Notice_Period_Policy.pdf",
+      "retrieved_sources": [
+        "05_Employee_Resignation_Policy.pdf",
+        "06_Notice_Period_Policy.pdf",
+        "06_Notice_Period_Policy.pdf",
+        "05_Employee_Resignation_Policy.pdf",
+        "05_Employee_Resignation_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.4
+    },
+    {
+      "id": 13,
+      "question": "What is the company's target payroll date each month?",
+      "expected_source": "07_Salary_and_Payroll_Policy.pdf",
+      "retrieved_sources": [
+        "07_Salary_and_Payroll_Policy.pdf",
+        "07_Salary_and_Payroll_Policy.pdf",
+        "07_Salary_and_Payroll_Policy.pdf",
+        "06_Notice_Period_Policy.pdf",
+        "01_Leave_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.6
+    },
+    {
+      "id": 14,
+      "question": "When can eligible full-time employees enroll in the group health insurance plan?",
+      "expected_source": "08_Employee_Benefits_Policy.pdf",
+      "retrieved_sources": [
+        "08_Employee_Benefits_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "08_Employee_Benefits_Policy.pdf",
+        "08_Employee_Benefits_Policy.pdf",
+        "01_Leave_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.6
+    },
+    {
+      "id": 15,
+      "question": "How much learning support reimbursement can employees request per financial year?",
+      "expected_source": "08_Employee_Benefits_Policy.pdf",
+      "retrieved_sources": [
+        "08_Employee_Benefits_Policy.pdf",
+        "08_Employee_Benefits_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "12_Travel_Reimbursement_Policy.pdf",
+        "07_Salary_and_Payroll_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.4
+    },
+    {
+      "id": 16,
+      "question": "What does the Code of Conduct say about gifts and business integrity?",
+      "expected_source": "09_Code_of_Conduct.pdf",
+      "retrieved_sources": [
+        "09_Code_of_Conduct.pdf",
+        "09_Code_of_Conduct.pdf",
+        "09_Code_of_Conduct.pdf",
+        "09_Code_of_Conduct.pdf",
+        "09_Code_of_Conduct.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 1.0
+    },
+    {
+      "id": 17,
+      "question": "When does the standard performance appraisal cycle run, and when is the mid-year check-in?",
+      "expected_source": "10_Performance_Appraisal_Policy.pdf",
+      "retrieved_sources": [
+        "10_Performance_Appraisal_Policy.pdf",
+        "10_Performance_Appraisal_Policy.pdf",
+        "04_Employee_Onboarding_Policy.pdf",
+        "10_Performance_Appraisal_Policy.pdf",
+        "02_Attendance_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.6
+    },
+    {
+      "id": 18,
+      "question": "How many days of paid paternity leave does TechNova Solutions provide?",
+      "expected_source": "11_Maternity_and_Paternity_Leave_Policy.pdf",
+      "retrieved_sources": [
+        "11_Maternity_and_Paternity_Leave_Policy.pdf",
+        "11_Maternity_and_Paternity_Leave_Policy.pdf",
+        "11_Maternity_and_Paternity_Leave_Policy.pdf",
+        "01_Leave_Policy.pdf",
+        "11_Maternity_and_Paternity_Leave_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.8
+    },
+    {
+      "id": 19,
+      "question": "Within how many days after a business trip must expense claims be submitted, and when are itemized receipts required?",
+      "expected_source": "12_Travel_Reimbursement_Policy.pdf",
+      "retrieved_sources": [
+        "12_Travel_Reimbursement_Policy.pdf",
+        "12_Travel_Reimbursement_Policy.pdf",
+        "12_Travel_Reimbursement_Policy.pdf",
+        "12_Travel_Reimbursement_Policy.pdf",
+        "07_Salary_and_Payroll_Policy.pdf"
+      ],
+      "hit": true,
+      "precision_at_5_source_proxy": 0.8
+    }
+  ],
+  "refusal_results": [
+    {
+      "id": 20,
+      "question": "Does TechNova Solutions provide a free daily lunch or meal stipend at the office?",
+      "generated_answer": "I couldn't find this information in the available HR policy documents.",
+      "correct_refusal": true
+    },
+    {
+      "id": 21,
+      "question": "What is the company's policy on employee stock options (ESOPs) and vesting schedules?",
+      "generated_answer": "I couldn't find this information in the available HR policy documents.",
+      "correct_refusal": true
+    },
+    {
+      "id": 22,
+      "question": "How much relocation allowance does TechNova Solutions offer for employees moving to a new city?",
+      "generated_answer": "I couldn't find this information in the available HR policy documents.",
+      "correct_refusal": true
+    }
+  ]
+}

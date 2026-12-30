@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Management - HR Policy Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </div>
+                <h1>HR Policy<br>Assistant</h1>
+                <p>Your intelligent HR companion</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('home') }}" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span>Chat</span>
+                </a>
+                <a href="{{ url_for('documents_page') }}" class="nav-item active">
+                    <span class="nav-icon">📄</span>
+                    <span>Documents</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="shield-badge">🛡️</div>
+                <p class="tagline">Ask. Get Answers.<br>Stay Informed.</p>
+            </div>
+        </aside>
+
+        <div class="main-panel">
+            <header class="top-bar">
+                <div class="powered-by">
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+                    <span class="status-dot"></span>
+                    <span>Document Management &bull; TechNova Solutions</span>
+                </div>
+                <a href="{{ url_for('documents_page') }}" class="refresh-pill">↻ Refresh Status</a>
+            </header>
+
+            <main class="docs-main">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total PDF Documents</span>
+                        <span class="stat-value">{{ stats.total_docs }}</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Pages</span>
+                        <span class="stat-value">{{ stats.total_pages }}</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Indexed Chunks</span>
+                        <span class="stat-value">{{ stats.total_chunks }}</span>
+                    </div>
+                </div>
+
+                {% if stats.documents %}
+                    <div class="table-wrapper">
+                        <table class="docs-table">
+                            <thead>
+                                <tr>
+                                    <th>PDF Filename</th>
+                                    <th>Pages</th>
+                                    <th>Indexed Chunks</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for doc in stats.documents %}
+                                    <tr>
+                                        <td>{{ doc.filename }}</td>
+                                        <td>{{ doc.pages }}</td>
+                                        <td>{{ doc.chunks }}</td>
+                                        <td>
+                                            <span class="status-badge {{ 'status-indexed' if doc.status == 'Indexed' else 'status-not-indexed' }}">
+                                                {{ doc.status }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="empty-state">No PDF documents found in the documents folder.</p>
+                {% endif %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>
